@@ -1,0 +1,306 @@
+.reservation-section {
+  width: 100%;
+  background-color: #121415; /* Deep luxury dark background matching screenshot */
+  padding: 130px 8% 120px;
+  box-sizing: border-box;
+  color: #ffffff;
+  position: relative;
+}
+
+.reservation-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* Left Column */
+.reservation-info-col {
+  max-width: 480px;
+}
+
+.reservation-kicker {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 4px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.reservation-title {
+  font-family: "Georgia", "Playfair Display", serif;
+  font-size: clamp(42px, 5.2vw, 70px);
+  font-weight: 400;
+  line-height: 1.08;
+  color: #ffffff;
+  margin: 0 0 26px 0;
+  letter-spacing: -0.5px;
+}
+
+.reservation-title-italic {
+  font-style: italic;
+  font-family: "Playfair Display", "Georgia", serif;
+  color: #e5d7c3; /* Subtle champagne gold accent */
+}
+
+.reservation-desc {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 300;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+/* Right Column: Form */
+.reservation-form-col {
+  width: 100%;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-row-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-row-single {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 10px;
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 16px 18px;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 13.5px;
+  border-radius: 2px;
+  outline: none;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: all 0.3s ease;
+}
+
+.input-group input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #e5d7c3;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Custom Dropdown styling */
+.input-group select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.45)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  cursor: pointer;
+}
+
+.input-group select option {
+  background-color: #161819;
+  color: #ffffff;
+}
+
+/* Date picker calendar icon color adjustment */
+.input-group input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.6);
+  cursor: pointer;
+}
+
+/* Submit Button */
+.form-btn-wrap {
+  margin-top: 10px;
+}
+
+.reserve-submit-btn {
+  width: 100%;
+  padding: 18px 24px;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.reserve-submit-btn:hover {
+  background-color: #ffffff;
+  color: #111111;
+  border-color: #ffffff;
+}
+
+.reservation-error-msg {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #f0a39e;
+  line-height: 1.4;
+}
+
+.reservation-review-panel {
+  border: 1px solid rgba(229, 215, 195, 0.25);
+  background-color: rgba(255, 255, 255, 0.03);
+  padding: 28px;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.review-panel-title {
+  font-family: "Georgia", "Playfair Display", serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: #e5d7c3;
+  margin: 0;
+}
+
+.review-panel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.review-panel-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.review-panel-item span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.review-panel-item strong {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.review-panel-note,
+.review-panel-policy {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.review-panel-policy {
+  color: #e5d7c3;
+}
+
+.review-unavailable-box {
+  background: rgba(201, 168, 121, 0.08);
+  border: 1px solid rgba(201, 168, 121, 0.3);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-unavailable-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #e5d7c3;
+}
+
+.review-unavailable-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.review-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.review-whatsapp-link {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  flex: 1;
+}
+
+.review-edit-btn {
+  padding: 16px 22px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.review-edit-btn:hover {
+  border-color: #e5d7c3;
+  color: #e5d7c3;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .reservation-container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .reservation-info-col {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 550px) {
+  .form-row-two {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .reservation-section {
+    padding: 90px 6% 80px;
+  }
+}

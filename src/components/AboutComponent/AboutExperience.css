@@ -1,0 +1,104 @@
+.about-experience-section {
+  width: 100%;
+  background-color: #0c1112;
+  color: #f7f5f0;
+  padding: 105px 8%;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+}
+
+.about-experience-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.experience-kicker {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 4.5px;
+  color: #a39582;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.experience-title {
+  font-family: "Georgia", "Playfair Display", serif;
+  font-size: clamp(34px, 4.6vw, 54px);
+  font-weight: 400;
+  line-height: 1.12;
+  color: #f7f5f0;
+  margin: 0 0 22px 0;
+}
+
+.experience-italic {
+  font-style: italic;
+  font-family: "Playfair Display", "Georgia", serif;
+  color: #dfc8a8;
+}
+
+.experience-desc {
+  max-width: 520px;
+  margin: 0 auto 38px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 300;
+}
+
+.experience-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.experience-btn-solid,
+.experience-btn-outline {
+  display: inline-block;
+  padding: 13px 28px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  min-width: 175px;
+}
+
+.experience-btn-solid {
+  background-color: #ffffff;
+  color: #121c1e;
+  border: 1px solid #ffffff;
+}
+
+.experience-btn-solid:hover {
+  background-color: #dfc8a8;
+  border-color: #dfc8a8;
+  color: #0b1416;
+}
+
+.experience-btn-outline {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.experience-btn-outline:hover {
+  background-color: #ffffff;
+  color: #121c1e;
+  border-color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .experience-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .experience-btn-solid,
+  .experience-btn-outline {
+    width: 100%;
+    max-width: 260px;
+  }
+}

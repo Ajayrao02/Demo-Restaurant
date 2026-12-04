@@ -1,0 +1,180 @@
+.location-section {
+  width: 100%;
+  background-color: #ebe5db;
+  box-sizing: border-box;
+  color: #1a1a1a;
+  overflow: hidden;
+}
+
+.location-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  /* Left column compact, right map column widened */
+  grid-template-columns: 38% 62%;
+  /* Height reduced from 620px to 490px */
+  min-height: 490px;
+  max-height: 520px;
+  align-items: stretch;
+}
+
+/* Left Column */
+.location-info-col {
+  padding: 50px 6% 50px 10%;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.info-inner-wrapper {
+  max-width: 360px;
+  width: 100%;
+}
+
+.location-heading {
+  font-family: "Georgia", "Playfair Display", serif;
+  font-size: clamp(42px, 4.6vw, 64px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #1a1a1a;
+  margin: 0 0 32px 0;
+  letter-spacing: -0.5px;
+}
+
+.location-heading-italic {
+  font-style: italic;
+  font-family: "Playfair Display", "Georgia", serif;
+  color: #2b3a38;
+}
+
+.location-details {
+  display: flex;
+  flex-direction: column;
+  gap: 22px; /* Gap slightly reduced for compact vertical flow */
+}
+
+.detail-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-label {
+  font-size: 9.5px;
+  letter-spacing: 2.8px;
+  color: #a49c90;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.detail-value {
+  font-family: "Georgia", serif;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #242424;
+  margin: 0;
+  font-weight: 400;
+}
+
+.contact-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.contact-link:hover {
+  color: #a6824e;
+}
+
+/* Right Column (Wider Map Container) */
+.location-map-col {
+  width: 100%;
+  height: 100%;
+  min-height: 490px;
+  position: relative;
+  display: flex;
+}
+
+.map-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  filter: sepia(20%) saturate(70%) contrast(92%) brightness(102%);
+  -webkit-filter: sepia(20%) saturate(70%) contrast(92%) brightness(102%);
+}
+
+/* Center Visit Badge */
+.map-center-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  padding: 16px 26px;
+  border-radius: 2px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.badge-kicker {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: #8c8376;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 600;
+}
+
+.badge-title {
+  font-family: "Georgia", serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 950px) {
+  .location-container {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    max-height: none;
+  }
+
+  .location-info-col {
+    padding: 60px 8% 45px;
+  }
+
+  .location-map-col {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 600px) {
+  .location-info-col {
+    padding: 50px 6% 35px;
+  }
+
+  .location-heading {
+    margin-bottom: 24px;
+  }
+
+  .location-map-col {
+    min-height: 340px;
+  }
+}

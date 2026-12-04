@@ -1,0 +1,320 @@
+.menu-section {
+  width: 100%;
+  background-color: #f3f0ea; /* Refined luxury beige tone */
+  padding: 120px 8%;
+  box-sizing: border-box;
+  color: #1a1a1a;
+  position: relative;
+}
+
+.menu-container {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 80px;
+  align-items: flex-start;
+}
+
+/* ================= Left Column (Sticky) ================= */
+.menu-left-panel {
+  position: relative;
+  height: 100%;
+}
+
+.menu-sticky-box {
+  position: sticky;
+  top: 110px;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-kicker {
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 500;
+  color: #9f8a70;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.menu-main-title {
+  font-family: "Georgia", "Playfair Display", serif;
+  font-size: clamp(52px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 0.95;
+  color: #161a19;
+  margin: 0 0 24px 0;
+  letter-spacing: -0.5px;
+}
+
+.menu-title-italic {
+  font-style: italic;
+  font-family: "Playfair Display", "Georgia", serif;
+  color: #2b3a38;
+}
+
+.menu-intro-text {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: #63605b;
+  font-weight: 300;
+  max-width: 320px;
+  margin: 0 0 35px 0;
+}
+
+/* Category Filter Buttons */
+.category-filter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.category-pill {
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: #4f4c47;
+  padding: 8px 16px;
+  font-size: 11.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 30px;
+  transition: all 0.25s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.category-pill:hover {
+  border-color: #111;
+  color: #111;
+}
+
+.category-pill.active {
+  background-color: #192726;
+  border-color: #192726;
+  color: #ffffff;
+}
+
+.menu-disclaimer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #8c8983;
+  line-height: 1.6;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 25px;
+}
+
+.bullet-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c9a879;
+  flex-shrink: 0;
+}
+
+/* ================= Right Column (Menu Items) ================= */
+.menu-right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 65px;
+}
+
+.menu-category-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.category-title {
+  font-family: "Georgia", "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #141716;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.category-divider-line {
+  flex-grow: 1;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* Items List */
+.items-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-card-item {
+  padding: 22px 14px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: 4px;
+}
+
+.menu-card-item:hover {
+  background: rgba(255, 255, 255, 0.6);
+  padding-left: 20px;
+  padding-right: 20px;
+  transform: translateX(4px);
+  border-bottom-color: transparent;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.item-top-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.name-and-tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.item-name {
+  font-family: "Georgia", serif;
+  font-size: 19px;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.menu-card-item:hover .item-name {
+  color: #0d2a27;
+}
+
+.item-tag {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #8a7356;
+  background: rgba(201, 168, 121, 0.18);
+  border: 1px solid rgba(201, 168, 121, 0.35);
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+/* Connecting Dotted Line */
+.dots-leader {
+  flex: 1;
+  margin: 0 16px;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.2);
+  height: 1px;
+  position: relative;
+  top: -4px;
+}
+
+.item-price {
+  font-family: "Georgia", serif;
+  font-size: 17px;
+  color: #1a1a1a;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.item-description {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #7a766f;
+  margin: 7px 0 0 0;
+  font-weight: 300;
+}
+
+/* Bottom Highlight CTA */
+.menu-bottom-cta {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  padding: 28px 32px;
+  margin-top: 15px;
+}
+
+.cta-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.cta-text h5 {
+  font-family: "Georgia", serif;
+  font-size: 17px;
+  font-weight: 400;
+  margin: 0 0 6px 0;
+  color: #111;
+}
+
+.cta-text p {
+  font-size: 12.5px;
+  color: #6b6862;
+  margin: 0;
+}
+
+.inquire-btn {
+  font-size: 10.5px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #152423;
+  padding: 12px 22px;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.inquire-btn:hover {
+  background-color: #c9a879;
+  color: #111;
+}
+
+/* ================= Responsive Queries ================= */
+@media (max-width: 980px) {
+  .menu-container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .menu-sticky-box {
+    position: static;
+  }
+
+  .menu-intro-text {
+    max-width: 100%;
+  }
+
+  .cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .dots-leader {
+    display: none;
+  }
+
+  .item-top-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .name-and-tag {
+    flex-wrap: wrap;
+  }
+}

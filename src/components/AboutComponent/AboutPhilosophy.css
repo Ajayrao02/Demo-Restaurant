@@ -1,0 +1,265 @@
+.about-philosophy-section {
+  width: 100%;
+  background-color: #f7f5f0;
+  padding: 110px 8%;
+  color: #1a1a1a;
+  box-sizing: border-box;
+}
+
+.about-philosophy-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-philosophy-header {
+  margin-bottom: 52px;
+}
+
+.about-philosophy-badge {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #a39582;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.about-philosophy-title {
+  font-family: "Georgia", "Playfair Display", serif;
+  font-size: clamp(36px, 4.8vw, 58px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #111817;
+  margin: 0 0 16px 0;
+}
+
+.about-philosophy-subtitle {
+  max-width: 500px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #63615e;
+  font-weight: 300;
+  margin: 0;
+}
+
+.about-philosophy-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.philosophy-card {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  background-color: #f7f5f0;
+}
+
+.philosophy-badge {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  padding: 8px 16px;
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: #2b2b2b;
+  z-index: 3;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.philosophy-img-box {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  overflow: hidden;
+  background-color: #ebe6dc;
+}
+
+.philosophy-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fade-in-pillar {
+  animation: pillarFadeIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes pillarFadeIn {
+  from {
+    opacity: 0.25;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.philosophy-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.active-pillar-box {
+  min-height: 155px;
+  margin-bottom: 24px;
+}
+
+.active-pillar-title {
+  font-family: "Georgia", "Playfair Display", serif;
+  font-size: clamp(32px, 3.8vw, 46px);
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0 0 14px 0;
+  line-height: 1.15;
+}
+
+.active-pillar-desc {
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: #6a6864;
+  max-width: 450px;
+  margin: 0;
+}
+
+.fade-pillar-text {
+  animation: pillarTextFade 0.4s ease forwards;
+}
+
+@keyframes pillarTextFade {
+  from {
+    opacity: 0.3;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 34px;
+}
+
+.pillar-row {
+  width: 100%;
+  border: none;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 16px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  background-color: transparent;
+}
+
+.pillar-row:hover,
+.pillar-row.active {
+  background-color: rgba(0, 0, 0, 0.045);
+  transform: translateX(6px);
+}
+
+.pillar-row.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 3px;
+  background-color: #c9a879;
+  border-radius: 2px;
+}
+
+.pillar-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.pillar-name {
+  font-family: "Georgia", serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: #1e1e1e;
+  margin: 0 0 4px 0;
+}
+
+.pillar-row:hover .pillar-name,
+.pillar-row.active .pillar-name {
+  color: #0b1a19;
+  font-weight: 500;
+}
+
+.pillar-sub {
+  font-size: 11.5px;
+  color: #8c8983;
+}
+
+.pillar-num {
+  font-family: "Georgia", serif;
+  font-size: 15px;
+  color: #a39582;
+  white-space: nowrap;
+}
+
+.philosophy-cta {
+  padding-left: 20px;
+}
+
+.philosophy-link-btn {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-decoration: none;
+  color: #1a1a1a;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: gap 0.3s ease, color 0.3s ease;
+}
+
+.philosophy-link-btn span {
+  transition: transform 0.3s ease;
+}
+
+.philosophy-link-btn:hover {
+  color: #b5894b;
+}
+
+.philosophy-link-btn:hover span {
+  transform: translateX(5px);
+}
+
+@media (max-width: 900px) {
+  .about-philosophy-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .philosophy-card {
+    max-width: 580px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .about-philosophy-header {
+    text-align: center;
+  }
+
+  .about-philosophy-subtitle {
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,966 @@
+.maison-concierge-root {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #171717;
+}
+
+/* ================= Launcher & Tooltip ================= */
+.maison-launcher-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.maison-launcher-tooltip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #192726;
+  color: #f4f1eb;
+  border: 1px solid rgba(201, 168, 121, 0.45);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  box-shadow: 0 10px 26px rgba(17, 24, 23, 0.25);
+  animation: maisonFadeIn 0.35s ease;
+}
+
+.maison-tooltip-dismiss {
+  background: transparent;
+  border: none;
+  color: #c9a879;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.maison-launcher-btn {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #192726, #111b1a);
+  color: #f4f1eb;
+  border: 1.5px solid #c9a879;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(17, 24, 23, 0.32);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.maison-launcher-btn::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  animation: maisonPulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+.maison-launcher-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: #d4af37;
+  box-shadow: 0 16px 34px rgba(17, 24, 23, 0.38);
+}
+
+.maison-launcher-btn:focus-visible,
+.maison-icon-btn:focus-visible,
+.maison-quick-chip:focus-visible,
+.maison-chat-action-btn:focus-visible,
+.maison-chat-send:focus-visible,
+.maison-btn-primary:focus-visible,
+.maison-btn-secondary:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
+.maison-launcher-badge {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: #c9a879;
+  color: #171717;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= Chat Panel ================= */
+.maison-chat-panel {
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  height: min(640px, calc(100vh - 48px));
+  background-color: #f4f1eb;
+  border: 1px solid rgba(159, 138, 112, 0.38);
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(15, 22, 21, 0.32);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: maisonSlideUp 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Header */
+.maison-chat-header {
+  background-color: #192726;
+  color: #f4f1eb;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(201, 168, 121, 0.3);
+}
+
+.maison-header-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.maison-header-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.maison-header-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.maison-header-title span {
+  color: #d4af37;
+}
+
+.maison-header-subtitle {
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #c9a879;
+}
+
+.maison-availability-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.maison-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.maison-status-dot.open {
+  background-color: #5bc27d;
+  box-shadow: 0 0 0 3px rgba(91, 194, 125, 0.2);
+}
+
+.maison-status-dot.scheduled {
+  background-color: #c9a879;
+}
+
+.maison-availability-text {
+  font-size: 11px;
+  color: rgba(244, 241, 235, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.maison-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.maison-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid rgba(244, 241, 235, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f4f1eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.maison-icon-btn:hover {
+  background: rgba(201, 168, 121, 0.2);
+  border-color: #c9a879;
+}
+
+/* ================= Quick Actions ================= */
+.maison-quick-actions {
+  background-color: #ede8df;
+  border-bottom: 1px solid rgba(159, 138, 112, 0.22);
+  padding: 9px 12px;
+}
+
+.maison-quick-actions-track {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(159, 138, 112, 0.45) transparent;
+  padding-bottom: 2px;
+}
+
+.maison-quick-chip {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(25, 39, 38, 0.22);
+  background-color: #f9f7f2;
+  color: #192726;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.maison-quick-chip:hover:not(:disabled) {
+  background-color: #192726;
+  color: #f4f1eb;
+  border-color: #192726;
+}
+
+.maison-quick-chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ================= Messages Body ================= */
+.maison-chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background-color: #f4f1eb;
+}
+
+.maison-chat-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 88%;
+  animation: maisonFadeIn 0.2s ease;
+}
+
+.maison-chat-msg--user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.maison-chat-msg--assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.maison-chat-bubble {
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.maison-chat-bubble--user {
+  background-color: #192726;
+  color: #f4f1eb;
+  border-bottom-right-radius: 3px;
+}
+
+.maison-chat-bubble--assistant {
+  background-color: #ffffff;
+  color: #171717;
+  border: 1px solid rgba(159, 138, 112, 0.25);
+  border-bottom-left-radius: 3px;
+  box-shadow: 0 3px 12px rgba(25, 39, 38, 0.05);
+}
+
+.maison-chat-bubble--error {
+  border-color: rgba(168, 56, 59, 0.45);
+  background-color: #fff8f7;
+}
+
+.maison-chat-badge {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #7c6244;
+  background-color: rgba(201, 168, 121, 0.2);
+  border: 1px solid rgba(201, 168, 121, 0.4);
+  border-radius: 4px;
+  padding: 2px 7px;
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+.maison-chat-time {
+  font-size: 10.5px;
+  color: #7a7368;
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+/* Recommended Dish Cards inside messages */
+.maison-chat-dishes {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.maison-chat-dish-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background-color: #f9f7f2;
+  border: 1px solid rgba(159, 138, 112, 0.28);
+}
+
+.maison-chat-dish-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.maison-chat-dish-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.maison-chat-dish-name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #192726;
+}
+
+.maison-chat-dish-price {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #7c6244;
+  white-space: nowrap;
+}
+
+.maison-chat-dish-desc {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: #6b665e;
+  line-height: 1.35;
+}
+
+.maison-chat-dish-add {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 6px;
+  border: 1px solid #192726;
+  background-color: transparent;
+  color: #192726;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.maison-chat-dish-add:hover {
+  background-color: #192726;
+  color: #f4f1eb;
+}
+
+/* Contextual Action Buttons */
+.maison-chat-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.maison-chat-action-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(159, 138, 112, 0.5);
+  background-color: #f4f1eb;
+  color: #192726;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.maison-chat-action-btn:hover {
+  background-color: #c9a879;
+  border-color: #c9a879;
+  color: #171717;
+}
+
+.maison-chat-retry-wrap {
+  margin-top: 8px;
+}
+
+.maison-chat-retry-btn {
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid #9f3a38;
+  background: #ffffff;
+  color: #9f3a38;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Typing indicator */
+.maison-typing-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 14px;
+}
+
+.maison-typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #9f8a70;
+  animation: maisonBounce 1.2s infinite ease-in-out;
+}
+
+.maison-typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.maison-typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+/* ================= Workflow Cards (Booking, Order, Event) ================= */
+.maison-workflow-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(159, 138, 112, 0.4);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 8px 22px rgba(25, 39, 38, 0.08);
+}
+
+.maison-workflow-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(159, 138, 112, 0.2);
+  padding-bottom: 8px;
+}
+
+.maison-workflow-header h4 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #192726;
+  margin: 0;
+}
+
+.maison-workflow-close {
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  color: #7c6244;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.maison-workflow-sub {
+  font-size: 11.5px;
+  color: #6b665e;
+  margin: 0;
+}
+
+.maison-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.maison-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.maison-field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #4f4a43;
+}
+
+.maison-field input,
+.maison-field select {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(25, 39, 38, 0.22);
+  background-color: #faf8f4;
+  color: #171717;
+  font-size: 12.5px;
+}
+
+.maison-field input:focus,
+.maison-field select:focus {
+  outline: none;
+  border-color: #9f8a70;
+}
+
+.maison-field-err {
+  font-size: 11px;
+  color: #a63737;
+}
+
+.maison-summary-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  background-color: #f9f7f2;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.maison-summary-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.maison-summary-list dt {
+  color: #6b665e;
+  font-weight: 500;
+}
+
+.maison-summary-list dd {
+  margin: 0;
+  color: #171717;
+  font-weight: 600;
+  text-align: right;
+}
+
+.maison-workflow-notice,
+.maison-workflow-policy {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #555049;
+}
+
+.maison-workflow-policy {
+  color: #192726;
+  font-weight: 500;
+}
+
+.maison-unverified-box {
+  background-color: #f9f5ee;
+  border: 1px solid rgba(201, 168, 121, 0.45);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.maison-unverified-box p {
+  margin: 0;
+}
+
+.maison-contact-fallback {
+  color: #5c564e;
+}
+
+.maison-workflow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.maison-btn-primary,
+.maison-btn-secondary {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.maison-btn-primary {
+  background-color: #192726;
+  color: #f4f1eb;
+  border: 1px solid #192726;
+}
+
+.maison-btn-primary:hover:not(:disabled) {
+  background-color: #243837;
+}
+
+.maison-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.maison-btn-secondary {
+  background-color: transparent;
+  color: #192726;
+  border: 1px solid rgba(25, 39, 38, 0.28);
+}
+
+.maison-btn-secondary:hover {
+  background-color: #ede8df;
+}
+
+/* ================= Order Cart Styles ================= */
+.maison-order-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.maison-order-cat-pill {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(25, 39, 38, 0.2);
+  background: #faf8f4;
+  font-size: 11px;
+  cursor: pointer;
+  color: #3f3b35;
+}
+
+.maison-order-cat-pill.active {
+  background: #192726;
+  color: #f4f1eb;
+  border-color: #192726;
+}
+
+.maison-order-menu-list {
+  max-height: 210px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+
+.maison-order-group-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9f8a70;
+  margin-bottom: 4px;
+}
+
+.maison-order-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.maison-order-item-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.maison-order-item-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #171717;
+}
+
+.maison-order-item-price {
+  font-size: 11.5px;
+  color: #7c6244;
+}
+
+.maison-qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.maison-qty-btn,
+.maison-add-btn {
+  border: 1px solid rgba(25, 39, 38, 0.28);
+  background: #faf8f4;
+  color: #192726;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.maison-qty-btn {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.maison-add-btn {
+  padding: 4px 10px;
+}
+
+.maison-qty-val {
+  font-size: 12.5px;
+  font-weight: 600;
+  min-width: 14px;
+  text-align: center;
+}
+
+.maison-order-footer {
+  border-top: 1px solid rgba(159, 138, 112, 0.25);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.maison-order-subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+}
+
+.maison-order-review {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.maison-order-review-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #f9f7f2;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.maison-review-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.maison-review-name {
+  font-weight: 600;
+}
+
+.maison-review-sub {
+  font-size: 11px;
+  color: #6b665e;
+}
+
+.maison-review-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.maison-remove-link {
+  background: transparent;
+  border: none;
+  color: #a63737;
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ================= Composer ================= */
+.maison-chat-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  background-color: #ffffff;
+  border-top: 1px solid rgba(159, 138, 112, 0.28);
+}
+
+.maison-chat-input {
+  flex: 1;
+  resize: none;
+  border: 1px solid rgba(25, 39, 38, 0.22);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  max-height: 96px;
+  min-height: 38px;
+  background-color: #faf8f4;
+  color: #171717;
+}
+
+.maison-chat-input:focus {
+  outline: none;
+  border-color: #9f8a70;
+}
+
+.maison-chat-send {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: none;
+  background-color: #192726;
+  color: #f4f1eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.maison-chat-send:hover:not(:disabled) {
+  background-color: #c9a879;
+  color: #171717;
+}
+
+.maison-chat-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ================= Animations & Responsive ================= */
+@keyframes maisonPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes maisonSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes maisonFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes maisonBounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .maison-concierge-root {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .maison-chat-panel {
+    position: fixed;
+    inset: 8px;
+    width: auto;
+    max-width: none;
+    height: calc(100dvh - 16px);
+    max-height: none;
+    border-radius: 12px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .maison-field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .maison-launcher-tooltip {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maison-launcher-btn::before,
+  .maison-chat-panel,
+  .maison-chat-msg,
+  .maison-launcher-tooltip,
+  .maison-typing-dot {
+    animation: none !important;
+    transition: none !important;
+  }
+}

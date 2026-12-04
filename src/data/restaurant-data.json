@@ -1,0 +1,220 @@
+{
+  "restaurant": {
+    "name": "Maison",
+    "type": "Fine Dining Restaurant",
+    "established": 1998,
+    "tagline": "Fine dining, thoughtful cooking and timeless hospitality since 1998.",
+    "address": {
+      "street": "18 Park Street",
+      "city": "New Delhi",
+      "country": "India",
+      "full": "18 Park Street, New Delhi, India"
+    },
+    "chef": {
+      "name": "Chef Arjun Mehta",
+      "role": "Head Chef"
+    },
+    "currency": {
+      "code": "INR",
+      "symbol": "₹",
+      "locale": "en-IN"
+    },
+    "schedule": {
+      "timezone": "Asia/Kolkata",
+      "openDays": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "closedDays": [
+        "Monday"
+      ],
+      "openingTime24": "18:00",
+      "closingTime24": "23:00",
+      "openingHoursDisplay": "6:00 PM to 11:00 PM",
+      "openingDaysDisplay": "Tuesday to Sunday",
+      "mondayStatus": "Closed according to the listed schedule",
+      "liveStatusAvailable": false
+    },
+    "contact": {
+      "listedPhone": "+91 98765 43210",
+      "listedEmail": "hello@maisonrestaurant.com",
+      "verifiedContactStatus": false,
+      "whatsappNumber": "+91 88085 17832",
+      "whatsappVerified": true,
+      "note": "Owner-verified WhatsApp inquiry channel is active (+91 88085 17832). Listed website phone/email remain unverified."
+    },
+    "reservations": {
+      "slots": [
+        "6:00 PM",
+        "6:30 PM",
+        "7:00 PM",
+        "7:30 PM",
+        "8:00 PM",
+        "8:30 PM",
+        "9:00 PM",
+        "9:30 PM",
+        "10:00 PM"
+      ],
+      "guestOptions": [
+        { "value": "1 Guest", "count": 1, "label": "1 Guest" },
+        { "value": "2 Guests", "count": 2, "label": "2 Guests" },
+        { "value": "3 Guests", "count": 3, "label": "3 Guests" },
+        { "value": "4 Guests", "count": 4, "label": "4 Guests" },
+        { "value": "5 Guests", "count": 5, "label": "5 Guests" },
+        { "value": "6+ Guests", "count": 6, "label": "6+ Guests (Private Dining)" }
+      ],
+      "privateDiningMinGuests": 6,
+      "confirmationPolicy": "Your reservation request is subject to confirmation by Maison's restaurant team."
+    },
+    "operations": {
+      "todaysSpecials": null,
+      "specialAvailabilityDate": null,
+      "homeDeliveryAvailable": null,
+      "takeawayAvailable": null,
+      "deliveryAreas": null,
+      "deliveryCharges": null,
+      "eventPackages": null,
+      "taxesAndAdditionalCharges": null,
+      "onlineOrderingUrl": null,
+      "verifiedDirectionsUrl": null
+    }
+  },
+  "menuCategories": [
+    {
+      "category": "Starters",
+      "items": [
+        {
+          "id": "burrata-heirloom-tomato",
+          "name": "Burrata & Heirloom Tomato",
+          "desc": "Basil oil · aged balsamic · artisanal sourdough crisp",
+          "price": 850,
+          "tag": "Chef's Pick",
+          "category": "Starters",
+          "dietary": {
+            "explicitLabel": null,
+            "containsMeatOrSeafood": false,
+            "verifiedAllergenFree": false
+          }
+        },
+        {
+          "id": "yellowfin-tuna-tartare",
+          "name": "Yellowfin Tuna Tartare",
+          "desc": "Hass avocado · toasted sesame · citrus ponzu dressing",
+          "price": 1100,
+          "tag": "Fresh Catch",
+          "category": "Starters",
+          "dietary": {
+            "explicitLabel": null,
+            "containsMeatOrSeafood": true,
+            "verifiedAllergenFree": false
+          }
+        },
+        {
+          "id": "wild-mushroom-soup",
+          "name": "Wild Mushroom Soup",
+          "desc": "Porcini essence · truffle cream · aged parmesan crisp",
+          "price": 650,
+          "tag": null,
+          "category": "Starters",
+          "dietary": {
+            "explicitLabel": null,
+            "containsMeatOrSeafood": false,
+            "verifiedAllergenFree": false
+          }
+        }
+      ]
+    },
+    {
+      "category": "Main Course",
+      "items": [
+        {
+          "id": "charcoal-ribeye",
+          "name": "Charcoal Ribeye",
+          "desc": "28-day dry-aged prime beef · smoked potato purée · red wine jus",
+          "price": 2850,
+          "tag": "Signature",
+          "category": "Main Course",
+          "dietary": {
+            "explicitLabel": null,
+            "containsMeatOrSeafood": true,
+            "verifiedAllergenFree": false
+          }
+        },
+        {
+          "id": "truffle-risotto",
+          "name": "Truffle Risotto",
+          "desc": "Acquerello carnaroli rice · winter black truffle · 24-month parmesan",
+          "price": 1650,
+          "tag": "Vegetarian",
+          "category": "Main Course",
+          "dietary": {
+            "explicitLabel": "Vegetarian",
+            "containsMeatOrSeafood": false,
+            "verifiedAllergenFree": false
+          }
+        },
+        {
+          "id": "seared-atlantic-scallops",
+          "name": "Seared Atlantic Scallops",
+          "desc": "Cauliflower silk · brown butter emulsion · crispy caper berries",
+          "price": 1450,
+          "tag": null,
+          "category": "Main Course",
+          "dietary": {
+            "explicitLabel": null,
+            "containsMeatOrSeafood": true,
+            "verifiedAllergenFree": false
+          }
+        },
+        {
+          "id": "pan-roasted-chilean-seabass",
+          "name": "Pan-Roasted Chilean Seabass",
+          "desc": "Saffron velouté · braised fennel bulb · baby asparagus",
+          "price": 2400,
+          "tag": null,
+          "category": "Main Course",
+          "dietary": {
+            "explicitLabel": null,
+            "containsMeatOrSeafood": true,
+            "verifiedAllergenFree": false
+          }
+        }
+      ]
+    },
+    {
+      "category": "Desserts & Wine",
+      "items": [
+        {
+          "id": "valrhona-dark-chocolate-ganache",
+          "name": "Valrhona Dark Chocolate Ganache",
+          "desc": "Smoked sea salt flakes · roasted pistachio gelato",
+          "price": 750,
+          "tag": "Signature",
+          "category": "Desserts & Wine",
+          "dietary": {
+            "explicitLabel": null,
+            "containsMeatOrSeafood": false,
+            "verifiedAllergenFree": false
+          }
+        },
+        {
+          "id": "classic-madagascar-vanilla-mille-feuille",
+          "name": "Classic Madagascar Vanilla Mille-Feuille",
+          "desc": "Caramelized puff pastry · bourbon vanilla bean diplomat",
+          "price": 680,
+          "tag": null,
+          "category": "Desserts & Wine",
+          "dietary": {
+            "explicitLabel": null,
+            "containsMeatOrSeafood": false,
+            "verifiedAllergenFree": false
+          }
+        }
+      ]
+    }
+  ]
+}
